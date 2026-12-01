@@ -8,10 +8,83 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,700;0,800;1,800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* CSS DO CARROSSEL DIRETO NO HTML PARA GARANTIR QUE CARREGUE */
+        .carrossel-container {
+            position: relative !important;
+            width: 100% !important;
+            max-width: 600px !important;
+            height: 380px !important;
+            overflow: hidden !important;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            background-color: #1a1a1a;
+        }
+
+        .carrossel-slides {
+            width: 100%;
+            height: 100%;
+        }
+
+        .carrossel-slides .slide {
+            display: none !important;
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+        }
+
+        .carrossel-slides .slide.ativo {
+            display: block !important;
+        }
+
+        .btn-carrossel {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.6);
+            color: white;
+            border: none;
+            padding: 12px 16px;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 50%;
+            z-index: 20;
+        }
+
+        .btn-carrossel:hover {
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+
+        .prev { left: 12px; }
+        .next { right: 12px; }
+
+        .carrossel-indicadores {
+            position: absolute;
+            bottom: 12px;
+            width: 100%;
+            text-align: center;
+            z-index: 20;
+        }
+
+        .dot {
+            display: inline-block;
+            height: 10px;
+            width: 10px;
+            margin: 0 4px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .dot.ativo {
+            background-color: #ffffff;
+            transform: scale(1.2);
+        }
+    </style>
 </head>
 <body>
 
-    <!-- CABEÇALHO UNIFICADO -->
     <header>
         <nav>
             <a href="index.html" class="logo">
@@ -23,38 +96,48 @@
                 <span class="logo-texto"><strong>Euro</strong>Educa</span>
             </a>
 
-           <ul>
-    <li><a href="index.html">Início</a></li>
-    <li><a href="qualidade.html">Qualidade</a></li>
-    <li><a href="morador.html">Moradores</a></li>
-    <li><a href="prestador.html">Prestadores de Serviços</a></li>
-    <li><a href="entregas.html">Entregas</a></li>
-    <li><a href="visitante.html">Visitantes</a></li>
-    <li><a href="ajuda.html">Ajuda</a></li>
-    <li><a href="sac.html">SAC</a></li>
-</ul>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="qualidade.html">Qualidade</a></li>
+                <li><a href="morador.html">Moradores</a></li>
+                <li><a href="prestador.html">Prestadores de Serviços</a></li>
+                <li><a href="entregas.html">Entregas</a></li>
+                <li><a href="visitante.html">Visitantes</a></li>
+                <li><a href="ajuda.html">Ajuda</a></li>
+                <li><a href="sac.html">SAC</a></li>
+            </ul>
         </nav>
     </header>
 
     <main class="container">
 
-        <!-- SEÇÃO PRINCIPAL (HERO) -->
         <section class="hero">
             <div class="hero-imagem">
-                <!-- Substitua este placeholder pela tag <img> da sua foto -->
-                <div >
-                    <img src="FotoEmpresa.png" alt="Descrição da imagem">
+                <div class="carrossel-container">
+                    <div class="carrossel-slides">
+                        <img src="FotoEmpresa.png" class="slide ativo" alt="Fachada frontal da Europort">
+                        <img src="FotoEmpresaLateral.png" class="slide" alt="Vista lateral do prédio da Europort">
+                        <img src="FotoCentral.png" class="slide" alt="Central de monitoramento Europort">
+                    </div>
+
+                    <button type="button" class="btn-carrossel prev" onclick="mudarSlide(-1)">&#10094;</button>
+                    <button type="button" class="btn-carrossel next" onclick="mudarSlide(1)">&#10095;</button>
+
+                    <div class="carrossel-indicadores">
+                        <span class="dot ativo" onclick="irParaSlide(0)"></span>
+                        <span class="dot" onclick="irParaSlide(1)"></span>
+                        <span class="dot" onclick="irParaSlide(2)"></span>
+                    </div>
                 </div>
             </div>
+
             <div class="hero-conteudo">
-            
                 <h1>Manual de Procedimentos Europort</h1>
                 <p>Protocolos de segurança, boas práticas para operação diária e atendimento com excelência.</p>
-                <a href="moradores.html" class="btn-principal">Saiba Mais &rarr;</a>
+                <a href="morador.html" class="btn-principal">Saiba Mais &rarr;</a>
             </div>
         </section>
 
-        <!-- SEÇÃO DE VALORES (CARDS) -->
         <section class="secao">
             <h2 class="titulo-secao">Nossa Identidade</h2>
             <div class="valores">
@@ -81,7 +164,6 @@
             </div>
         </section>
 
-        <!-- SEÇÃO DE DESTAQUE FINAL -->
         <section class="chamada-final">
             <h1>O esforço gera resultados!</h1>
             <p>Quando trabalhamos com foco e precisão, entregamos a qualidade e a tranquilidade que nossos clientes merecem.</p>
@@ -90,7 +172,6 @@
 
     </main>
 
-    <!-- RODAPÉ UNIFICADO -->
     <footer>
         <div class="footer-container">
             <div class="footer-links">
@@ -100,7 +181,7 @@
                 <a href="morador.html">Moradores</a>
                 <a href="prestador.html">Prestadores de Serviços</a>
                 <a href="entregas.html">Entregas</a>
-                <a href="visitantes.html">Visitantes</a>
+                <a href="visitante.html">Visitantes</a>
                 <a href="ajuda.html">Ajuda</a>  
                 <a href="sac.html">SAC</a>
             </div>
@@ -118,5 +199,39 @@
         </div>
     </footer>
 
+    <!-- JAVASCRIPT DIRETO NO HTML -->
+    <script>
+        let slideAtual = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+
+        function mostrarSlide(indice) {
+            if (indice >= slides.length) {
+                slideAtual = 0;
+            } else if (indice < 0) {
+                slideAtual = slides.length - 1;
+            } else {
+                slideAtual = indice;
+            }
+
+            slides.forEach(slide => slide.classList.remove('ativo'));
+            dots.forEach(dot => dot.classList.remove('ativo'));
+
+            slides[slideAtual].classList.add('ativo');
+            dots[slideAtual].classList.add('ativo');
+        }
+
+        function mudarSlide(direcao) {
+            mostrarSlide(slideAtual + direcao);
+        }
+
+        function irParaSlide(indice) {
+            mostrarSlide(indice);
+        }
+
+        setInterval(() => {
+            mudarSlide(1);
+        }, 4000);
+    </script>
 </body>
 </html>
