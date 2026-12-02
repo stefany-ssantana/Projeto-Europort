@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EuroEduca - Qualidade e Boas Práticas</title>
+    <link rel="icon" type="image/png" href="./favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,700;0,800;1,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="moradores.css">
+
+    <style>
+        /* Destaque do item ativo no menu */
+        nav ul li a.ativo {
+            color: #ff6b00;
+            font-weight: 700;
+        }
+
+        /* Banner padrão escuro igual às páginas de POP */
+        .banner-padrao {
+            background-color: #141414;
+            color: #ffffff;
+            border-radius: 14px;
+            padding: 44px 48px;
+            margin-bottom: 36px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .banner-tag {
+            display: inline-block;
+            background-color: #ff6b00;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+        }
+
+        .banner-padrao h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin: 0 0 10px 0;
+            line-height: 1.2;
+        }
+
+        .banner-padrao p {
+            color: #cccccc;
+            font-size: 1rem;
+            margin: 0;
+            max-width: 760px;
+            line-height: 1.5;
+        }
+
+        /* Cartões das categorias */
+        .bloco-categoria {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 24px 28px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid #141414;
+        }
+
+        .bloco-categoria.critico {
+            border-top-color: #d9383a;
+        }
+
+        .bloco-categoria.alto {
+            border-top-color: #ff6b00;
+        }
+
+        .bloco-categoria h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.35rem;
+            color: #141414;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .bloco-categoria .subtitulo-cat {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 18px;
+        }
+
+        .tabela-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .tabela-qualidade {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+        }
+
+        .tabela-qualidade thead th {
+            background-color: #141414;
+            color: #ffffff;
+            text-align: left;
+            padding: 13px 16px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tabela-qualidade thead th:first-child {
+            border-top-left-radius: 8px;
+            width: 170px;
+        }
+
+        .tabela-qualidade thead th:last-child {
+            border-top-right-radius: 8px;
+            text-align: center;
+            width: 165px;
+        }
+
+        .tabela-qualidade tbody td {
+            padding: 13px 16px;
+            border-bottom: 1px solid #ececef;
+            color: #222;
+            vertical-align: middle;
+        }
+
+        .tabela-qualidade tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .tabela-qualidade tbody tr:hover {
+            background-color: #f9f9fb;
+        }
+
+        .tabela-qualidade tbody tr.linha-critica {
+            background-color: #fff6f6;
+        }
+
+        .tabela-qualidade tbody tr.linha-critica:hover {
+            background-color: #ffebeb;
+        }
+
+        .tabela-qualidade tbody tr.linha-alta {
+            background-color: #fff9f4;
+        }
+
+        /* Badges de Gravidade */
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .badge-critica {
+            background-color: #fde8e8;
+            color: #b91c1c;
+            border: 1px solid #f8b4b4;
+        }
+
+        .badge-alta {
+            background-color: #ffedd5;
+            color: #c2410c;
+            border: 1px solid #fdba74;
+        }
+
+        .badge-media-alta {
+            background-color: #fff1e6;
+            color: #d95d00;
+            border: 1px solid #ffd1ad;
+        }
+
+        .badge-media {
+            background-color: #fef9c3;
+            color: #a16207;
+            border: 1px solid #fde047;
+        }
+
+        .badge-leve {
+            background-color: #dcfce7;
+            color: #15803d;
+            border: 1px solid #86efac;
+        }
+
+        .badge-info {
+            background-color: #f3f4f6;
+            color: #4b5563;
+            border: 1px solid #d1d5db;
+        }
+
+        /* Coluna Pontos Perdidos */
+        .col-pontos {
+            text-align: center;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .pontos-zera {
+            display: inline-block;
+            background-color: #d9383a;
+            color: #ffffff;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            letter-spacing: 0.4px;
+        }
+
+        .pontos-10 {
+            color: #c2410c;
+            font-size: 1rem;
+        }
+
+        .pontos-5 {
+            color: #d95d00;
+        }
+
+        .pontos-3 {
+            color: #a16207;
+        }
+
+        .pontos-2 {
+            color: #15803d;
+        }
+
+        .pontos-0 {
+            color: #6b7280;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <span class="logo-icone">
+                    <span class="barra-preta"></span>
+                    <span class="barra-laranja"></span>
+                    <span class="barra-vermelha"></span>
+                </span>
+                <span class="logo-texto"><strong>Euro</strong>Educa</span>
+            </a>
+
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="qualidade.html" class="ativo">Qualidade</a></li>
+                <li><a href="morador.html">Moradores</a></li>
+                <li><a href="prestador.html">Prestadores de Serviços</a></li>
+                <li><a href="entregas.html">Entregas</a></li>
+                <li><a href="visitante.html">Visitantes</a></li>
+                <li><a href="ajuda.html">Ajuda</a></li>
+                <li><a href="sac.html">SAC</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section class="banner-padrao">
+            <span class="banner-tag">Monitoria e Avaliação</span>
+            <h1>Qualidade e Boas Práticas</h1>
+            <p>Critérios de monitoria, pontuação e penalidades aplicados aos atendimentos da Central Europort, organizados por categoria e ordem de gravidade.</p>
+        </section>
+        <br><br><br>
+
+        <!-- 1. FALHA GRAVE -->
+        <section class="bloco-categoria critico">
+            <h2>1. Falha Grave</h2>
+            <p class="subtitulo-cat">Penalidade máxima — qualquer ocorrência abaixo zera automaticamente a nota da monitoria.</p>
+            <div class="tabela-wrapper">
+                <table class="tabela-qualidade">
+                    <thead>
+                        <tr>
+                            <th>Gravidade</th>
+                            <th>Item do Checklist (Motivo)</th>
+                            <th>Pontos Perdidos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="linha-critica">
+                            <td><span class="badge badge-critica">Crítica</span></td>
+                            <td><strong>Ramal ocupado sem necessidade</strong></td>
+                            <td class="col-pontos"><span class="pontos-zera">ZERA A NOTA</span></td>
+                        </tr>
+                        <tr class="linha-critica">
+                            <td><span class="badge badge-critica">Crítica</span></td>
+                            <td><strong>Não fez confirmação correta de dados (nome e documento)</strong></td>
+                            <td class="col-pontos"><span class="pontos-zera">ZERA A NOTA</span></td>
+                        </tr>
+                        <tr class="linha-critica">
+                            <td><span class="badge badge-critica">Crítica</span></td>
+                            <td><strong>Apoio de terceiros indevido</strong></td>
+                            <td class="col-pontos"><span class="pontos-zera">ZERA A NOTA</span></td>
+                        </tr>
+                        <tr class="linha-critica">
+                            <td><span class="badge badge-critica">Crítica</span></td>
+                            <td><strong>Quebra de política de confidencialidade</strong></td>
+                            <td class="col-pontos"><span class="pontos-zera">ZERA A NOTA</span></td>
+                        </tr>
+                        <tr class="linha-critica">
+                            <td><span class="badge badge-critica">Crítica</span></td>
+                            <td><strong>Divulgação de informações internas</strong></td>
+                            <td class="col-pontos"><span class="pontos-zera">ZERA A NOTA</span></td>
+                        </tr>
+                        <tr class="linha-critica">
+                            <td><span class="badge badge-critica">Crítica</span></td>
+                            <td><strong>Compartilhamento de dados de condôminos ou terceiros</strong></td>
+                            <td class="col-pontos"><span class="pontos-zera">ZERA A NOTA</span></td>
+                        </tr>
+                        <tr class="linha-critica">
+                            <td><span class="badge badge-critica">Crítica</span></td>
+                            <td><strong>Expressões discriminatórias</strong></td>
+                            <td class="col-pontos"><span class="pontos-zera">ZERA A NOTA</span></td>
+                        </tr>
+                        <tr class="linha-critica">
+                            <td><span class="badge badge-critica">Crítica</span></td>
+                            <td><strong>Críticas a síndicos, moradores ou empresa</strong></td>
+                            <td class="col-pontos"><span class="pontos-zera">ZERA A NOTA</span></td>
+                        </tr>
+                        <tr class="linha-critica">
+                            <td><span class="badge badge-critica">Crítica</span></td>
+                            <td><strong>Assuntos fora do contexto do atendimento</strong></td>
+                            <td class="col-pontos"><span class="pontos-zera">ZERA A NOTA</span></td>
+                        </tr>
+                        <tr class="linha-critica">
+                            <td><span class="badge badge-critica">Crítica</span></td>
+                            <td><strong>Divulgou informações internas da empresa</strong></td>
+                            <td class="col-pontos"><span class="pontos-zera">ZERA A NOTA</span></td>
+                        </tr>
+                        <tr class="linha-critica">
+                            <td><span class="badge badge-critica">Crítica</span></td>
+                            <td><strong>Divulgou informações de condôminos e terceiros</strong></td>
+                            <td class="col-pontos"><span class="pontos-zera">ZERA A NOTA</span></td>
+                        </tr>
+                        <tr class="linha-critica">
+                            <td><span class="badge badge-critica">Crítica</span></td>
+                            <td><strong>Não registrou todas as informações - Resolução</strong></td>
+                            <td class="col-pontos"><span class="pontos-zera">ZERA A NOTA</span></td>
+                        </tr>
+                        <tr class="linha-critica">
+                            <td><span class="badge badge-critica">Crítica</span></td>
+                            <td><strong>Não registrou informações do cadastro - Facial obrigatória</strong></td>
+                            <td class="col-pontos"><span class="pontos-zera">ZERA A NOTA</span></td>
+                        </tr>
+                        <tr class="linha-critica">
+                            <td><span class="badge badge-critica">Crítica</span></td>
+                            <td><strong>Iniciou conversa/debate sobre temas fora do atendimento</strong></td>
+                            <td class="col-pontos"><span class="pontos-zera">ZERA A NOTA</span></td>
+                        </tr>
+                        <tr class="linha-critica">
+                            <td><span class="badge badge-critica">Crítica</span></td>
+                            <td><strong>Criticou/desrespeitou síndicos, moradores ou funcionários</strong></td>
+                            <td class="col-pontos"><span class="pontos-zera">ZERA A NOTA</span></td>
+                        </tr>
+                        <tr class="linha-critica">
+                            <td><span class="badge badge-critica">Crítica</span></td>
+                            <td><strong>Recusou ligação externa</strong></td>
+                            <td class="col-pontos"><span class="pontos-zera">ZERA A NOTA</span></td>
+                        </tr>
+                        <tr class="linha-critica">
+                            <td><span class="badge badge-critica">Crítica</span></td>
+                            <td><strong>Não olhou previsão ou acesso livre em unidade</strong></td>
+                            <td class="col-pontos"><span class="pontos-zera">ZERA A NOTA</span></td>
+                        </tr>
+                        <tr class="linha-critica">
+                            <td><span class="badge badge-critica">Crítica</span></td>
+                            <td><strong>Não consultou instruções</strong></td>
+                            <td class="col-pontos"><span class="pontos-zera">ZERA A NOTA</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+<br><br>
+        <!-- 2. PROCESSO E SISTEMAS -->
+        <section class="bloco-categoria alto">
+            <h2>2. Processo e Sistemas</h2>
+            <p class="subtitulo-cat">Execução operacional e aderência aos fluxos e ferramentas da central.</p>
+            <div class="tabela-wrapper">
+                <table class="tabela-qualidade">
+                    <thead>
+                        <tr>
+                            <th>Gravidade</th>
+                            <th>Item do Checklist (Motivo)</th>
+                            <th>Pontos Perdidos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="linha-alta">
+                            <td><span class="badge badge-alta">Alta</span></td>
+                            <td><strong>Não seguiu o processo padrão de forma adequada e clara</strong></td>
+                            <td class="col-pontos pontos-10">-10 pontos</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <br><br>
+
+        <!-- 3. RESOLUÇÃO NO ATENDIMENTO -->
+        <section class="bloco-categoria">
+            <h2>3. Resolução no Atendimento</h2>
+            <p class="subtitulo-cat">Condução técnica, sondagem, orientações e conclusão da solicitação.</p>
+            <div class="tabela-wrapper">
+                <table class="tabela-qualidade">
+                    <thead>
+                        <tr>
+                            <th>Gravidade</th>
+                            <th>Item do Checklist (Motivo)</th>
+                            <th>Pontos Perdidos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge badge-media-alta">Média-Alta</span></td>
+                            <td><strong>Não seguiu o processo correto / não acionou portas corretas</strong></td>
+                            <td class="col-pontos pontos-5">-5 pontos</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-media">Média</span></td>
+                            <td>Não teve escuta ativa / interpretação correta da demanda</td>
+                            <td class="col-pontos pontos-3">-3 pontos</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-media">Média</span></td>
+                            <td>Não realizou sondagem adequada para entender a situação</td>
+                            <td class="col-pontos pontos-3">-3 pontos</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-media">Média</span></td>
+                            <td>Não esclareceu todas as dúvidas do cliente</td>
+                            <td class="col-pontos pontos-3">-3 pontos</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-media">Média</span></td>
+                            <td>Não fez perguntas obrigatórias</td>
+                            <td class="col-pontos pontos-3">-3 pontos</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-media">Média</span></td>
+                            <td>Não passou informações essenciais de acesso/rota</td>
+                            <td class="col-pontos pontos-3">-3 pontos</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-media">Média</span></td>
+                            <td>Não justificou a ausência (ex: só um momento, vou contatar o apto)</td>
+                            <td class="col-pontos pontos-3">-3 pontos</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-leve">Leve</span></td>
+                            <td>Não buscou apoio de líder/superior quando necessário</td>
+                            <td class="col-pontos pontos-2">-2 pontos</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-leve">Leve</span></td>
+                            <td>Repetiu questionamentos já respondidos</td>
+                            <td class="col-pontos pontos-2">-2 pontos</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+<br><br>
+        <!-- 4. BASES OBRIGATÓRIAS -->
+        <section class="bloco-categoria">
+            <h2>4. Bases Obrigatórias</h2>
+            <p class="subtitulo-cat">Pilares essenciais de abertura, postura acolhedora e condução para solução.</p>
+            <div class="tabela-wrapper">
+                <table class="tabela-qualidade">
+                    <thead>
+                        <tr>
+                            <th>Gravidade</th>
+                            <th>Item do Checklist (Motivo)</th>
+                            <th>Pontos Perdidos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge badge-media-alta">Média-Alta</span></td>
+                            <td><strong>Saudação incorreta (Portaria + nome + cumprimento)</strong></td>
+                            <td class="col-pontos pontos-5">-5 pontos</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-media-alta">Média-Alta</span></td>
+                            <td><strong>Contato não acolhedor / inadequado ao perfil do cliente</strong></td>
+                            <td class="col-pontos pontos-5">-5 pontos</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-media-alta">Média-Alta</span></td>
+                            <td><strong>Não fez contorno de objeções / não conduziu para solução</strong></td>
+                            <td class="col-pontos pontos-5">-5 pontos</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+<br><br>
+        <!-- 5. COMUNICAÇÃO -->
+        <section class="bloco-categoria">
+            <h2>5. Comunicação</h2>
+            <p class="subtitulo-cat">Clareza verbal, objetividade e etiqueta durante a chamada.</p>
+            <div class="tabela-wrapper">
+                <table class="tabela-qualidade">
+                    <thead>
+                        <tr>
+                            <th>Gravidade</th>
+                            <th>Item do Checklist (Motivo)</th>
+                            <th>Pontos Perdidos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge badge-media-alta">Média-Alta</span></td>
+                            <td><strong>Comunicação não foi clara, objetiva e segura</strong></td>
+                            <td class="col-pontos pontos-5">-5 pontos</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-media-alta">Média-Alta</span></td>
+                            <td><strong>Não justificou ausências corretamente</strong></td>
+                            <td class="col-pontos pontos-5">-5 pontos</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-media-alta">Média-Alta</span></td>
+                            <td><strong>Utilizou vícios de linguagem, gírias ou palavras negativas</strong></td>
+                            <td class="col-pontos pontos-5">-5 pontos</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-media-alta">Média-Alta</span></td>
+                            <td><strong>Interrompeu o cliente de forma inadequada</strong></td>
+                            <td class="col-pontos pontos-5">-5 pontos</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+<br><br>
+        <!-- 6. EMPATIA E PROFISSIONALISMO -->
+        <section class="bloco-categoria">
+            <h2>6. Empatia e Profissionalismo</h2>
+            <p class="subtitulo-cat">Postura institucional, respeito e adaptação ao perfil do interlocutor.</p>
+            <div class="tabela-wrapper">
+                <table class="tabela-qualidade">
+                    <thead>
+                        <tr>
+                            <th>Gravidade</th>
+                            <th>Item do Checklist (Motivo)</th>
+                            <th>Pontos Perdidos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge badge-media-alta">Média-Alta</span></td>
+                            <td><strong>Postura não empática / não respeitosa</strong></td>
+                            <td class="col-pontos pontos-5">-5 pontos</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-media-alta">Média-Alta</span></td>
+                            <td><strong>Utilizou ironia, apelidos ou linguagem ofensiva</strong></td>
+                            <td class="col-pontos pontos-5">-5 pontos</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-media-alta">Média-Alta</span></td>
+                            <td><strong>Não atuou em nome da empresa (falou na 1ª pessoa)</strong></td>
+                            <td class="col-pontos pontos-5">-5 pontos</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-media">Média</span></td>
+                            <td>Não adaptou o atendimento à necessidade do cliente</td>
+                            <td class="col-pontos pontos-3">-3 pontos</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+<br><br>
+        <!-- 7. NEGÓCIO (TEMPO E IMPACTO) -->
+        <section class="bloco-categoria">
+            <h2>7. Negócio (Tempo e Impacto)</h2>
+            <p class="subtitulo-cat">Agilidade operacional e garantia de retorno ao cliente.</p>
+            <div class="tabela-wrapper">
+                <table class="tabela-qualidade">
+                    <thead>
+                        <tr>
+                            <th>Gravidade</th>
+                            <th>Item do Checklist (Motivo)</th>
+                            <th>Pontos Perdidos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge badge-media-alta">Média-Alta</span></td>
+                            <td><strong>Uso inadequado do tempo de atendimento</strong></td>
+                            <td class="col-pontos pontos-5">-5 pontos</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-media-alta">Média-Alta</span></td>
+                            <td><strong>Cliente ficou sem retorno indevido</strong></td>
+                            <td class="col-pontos pontos-5">-5 pontos</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+<br><br>
+        <!-- 8. REPORTAR (NÃO PONTUA) -->
+        <section class="bloco-categoria">
+            <h2>8. Reportar (Não pontua)</h2>
+            <p class="subtitulo-cat">Registros informativos para mapeamento de ocorrências técnicas ou restrições operacionais.</p>
+            <div class="tabela-wrapper">
+                <table class="tabela-qualidade">
+                    <thead>
+                        <tr>
+                            <th>Gravidade</th>
+                            <th>Item do Checklist (Motivo)</th>
+                            <th>Pontos Perdidos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge badge-info">Informativo</span></td>
+                            <td>Reportar: Oscilação ou instabilidade</td>
+                            <td class="col-pontos pontos-0">0 pontos</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-info">Informativo</span></td>
+                            <td>Reportar: Problema generalizado na central</td>
+                            <td class="col-pontos pontos-0">0 pontos</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-info">Informativo</span></td>
+                            <td>Reportar: Regra/política da empresa impede de solucionar</td>
+                            <td class="col-pontos pontos-0">0 pontos</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-info">Informativo</span></td>
+                            <td>Reportar: Sistema não permite resolução do atendimento</td>
+                            <td class="col-pontos pontos-0">0 pontos</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-links">
+                <h3 class="links-rodape">Links</h3>
+                <a href="index.html">Início</a>
+                <a href="qualidade.html">Qualidade</a>
+                <a href="morador.html">Moradores</a>
+                <a href="prestador.html">Prestadores de Serviços</a>
+                <a href="entregas.html">Entregas</a>
+                <a href="visitante.html">Visitantes</a>
+                <a href="ajuda.html">Ajuda</a>
+                <a href="sac.html">SAC</a>
+            </div>
+
+            <div class="footer-contato">
+                <h3 class="contato-rodape">Contato</h3>
+                <p><span class="icone-detalhe">📞</span> Supervisão Central: (19) 98866-0994</p>
+                <p><span class="icone-detalhe">📞</span> Liderança Operação: (19) 98896-0991</p>
+                <p><span class="icone-detalhe">📍</span> Endereço: Avenida Assis Brasil, 528, Limeira, São Paulo, 13486-072</p>
+                <p><span class="icone-detalhe">✉️</span> Email: central@europortbrasil.com.br</p>
+            </div>
+        </div>
+        <div class="footer-copy">
+            <p>&copy; EuroEduca - Europort</p>
+        </div>
+    </footer>
+
+</body>
+</html>
