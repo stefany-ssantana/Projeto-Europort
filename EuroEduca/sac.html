@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EuroEduca - SAC (Serviço de Atendimento ao Cliente)</title>
+    <link rel="icon" type="image/png" href="./favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,700;0,800;1,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="moradores.css">
+
+    <style>
+        /* Destaque do item ativo no menu */
+        nav ul li a.ativo {
+            color: #ff6b00;
+            font-weight: 700;
+        }
+
+        /* Banner padrão escuro igual às páginas de POP */
+        .banner-padrao {
+            background-color: #141414;
+            color: #ffffff;
+            border-radius: 14px;
+            padding: 44px 48px;
+            margin-bottom: 36px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .banner-tag {
+            display: inline-block;
+            background-color: #ff6b00;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+        }
+
+        .banner-padrao h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin: 0 0 12px 0;
+            line-height: 1.2;
+        }
+
+        .banner-padrao p {
+            color: #cccccc;
+            font-size: 1rem;
+            margin: 0;
+            max-width: 820px;
+            line-height: 1.6;
+        }
+
+        /* Cartões das categorias */
+        .bloco-categoria {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 28px 32px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid #141414;
+        }
+
+        .bloco-categoria.destaque-laranja {
+            border-top-color: #ff6b00;
+        }
+
+        .bloco-categoria h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.35rem;
+            color: #141414;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .bloco-categoria .subtitulo-cat {
+            font-size: 0.92rem;
+            color: #666;
+            margin-bottom: 22px;
+        }
+
+        /* Grid de Atividades do SAC */
+        .grid-atividades-sac {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .card-atividade {
+            background-color: #f9f9fb;
+            border: 1px solid #ececef;
+            border-left: 4px solid #ff6b00;
+            border-radius: 10px;
+            padding: 18px 20px;
+            font-family: 'Inter', sans-serif;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        .card-atividade:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+            background-color: #ffffff;
+        }
+
+        .card-atividade strong {
+            display: block;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #141414;
+            margin-bottom: 6px;
+        }
+
+        .card-atividade p {
+            margin: 0;
+            font-size: 0.92rem;
+            color: #444444;
+            line-height: 1.5;
+        }
+
+        /* Estilo Seção Objetivo conforme referência (Nossa Identidade / Propósito) */
+        .secao-identidade {
+            margin-top: 24px;
+            margin-bottom: 40px;
+        }
+
+        .titulo-barra-laranja {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #141414;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            border-left: 4px solid #ff6b00;
+            padding-left: 12px;
+            margin: 0 0 20px 0;
+            line-height: 1.2;
+        }
+
+        .card-proposito {
+            background-color: #ffffff;
+            border-radius: 12px;
+            border-top: 4px solid #141414;
+            padding: 40px 48px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+        }
+
+        .card-proposito h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: #141414;
+            text-align: center;
+            margin: 0 0 8px 0;
+        }
+
+        .card-proposito .subtitulo-laranja {
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #ff6b00;
+            text-align: center;
+            margin: 0 0 24px 0;
+        }
+
+        .card-proposito .texto-descricao {
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            color: #4b5563;
+            line-height: 1.7;
+            margin: 0;
+            text-align: left;
+        }
+
+        /* Responsividade */
+        @media (max-width: 960px) {
+            .grid-atividades-sac {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .banner-padrao {
+                padding: 32px 24px;
+            }
+            .banner-padrao h1 {
+                font-size: 1.75rem;
+            }
+            .grid-atividades-sac {
+                grid-template-columns: 1fr;
+            }
+            .card-proposito {
+                padding: 28px 24px;
+            }
+            .card-proposito h3 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <span class="logo-icone">
+                    <span class="barra-preta"></span>
+                    <span class="barra-laranja"></span>
+                    <span class="barra-vermelha"></span>
+                </span>
+                <span class="logo-texto"><strong>Euro</strong>Educa</span>
+            </a>
+
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="qualidade.html">Qualidade</a></li>
+                <li><a href="morador.html">Moradores</a></li>
+                <li><a href="prestador.html">Prestadores de Serviços</a></li>
+                <li><a href="entregas.html">Entregas</a></li>
+                <li><a href="visitante.html">Visitantes</a></li>
+                <li><a href="ajuda.html">Ajuda</a></li>
+                <li><a href="sac.html" class="ativo">SAC</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section class="banner-padrao">
+            <span class="banner-tag">Atendimento e Suporte</span>
+            <h1>Atividades Desempenhadas pelo SAC</h1>
+            <p>O SAC (Serviço de Atendimento ao Cliente) é responsável por prestar suporte, esclarecer dúvidas, registrar solicitações e acompanhar as demandas dos moradores, visitantes, prestadores de serviços e condomínios.</p>
+        </section>
+        <br><br><br>
+
+        <!-- 1. PRINCIPAIS ATIVIDADES DO SAC -->
+        <section class="bloco-categoria destaque-laranja">
+            <h2>1. Principais Atividades do SAC</h2>
+            <p class="subtitulo-cat">Rotinas operacionais, suporte técnico e atendimentos realizados pela equipe do SAC.</p>
+
+            <div class="grid-atividades-sac">
+                <div class="card-atividade">
+                    <strong>Habitar – Controle de acesso e TAGs</strong>
+                    <p>Suporte relacionado ao sistema de controle de acesso.</p>
+                </div>
+
+                <div class="card-atividade">
+                    <strong>Cadastros</strong>
+                    <p>Inclusão e atualização de visitantes, prestadores de serviços e moradores.</p>
+                </div>
+
+                <div class="card-atividade">
+                    <strong>Sincronização de leitoras</strong>
+                    <p>Suporte nos procedimentos de sincronização dos equipamentos.</p>
+                </div>
+
+                <div class="card-atividade">
+                    <strong>Auditorias</strong>
+                    <p>Consulta e verificação de registros de acesso.</p>
+                </div>
+
+                <div class="card-atividade">
+                    <strong>Busca de gravações</strong>
+                    <p>Localização de imagens conforme as solicitações.</p>
+                </div>
+
+                <div class="card-atividade">
+                    <strong>Suporte ao aplicativo</strong>
+                    <p>Orientação sobre utilização, acesso e funcionalidades.</p>
+                </div>
+
+                <div class="card-atividade">
+                    <strong>Atendimento via e-mail</strong>
+                    <p>Recebimento, análise e retorno das solicitações.</p>
+                </div>
+
+                <div class="card-atividade">
+                    <strong>Abertura de tickets</strong>
+                    <p>Direcionamento e acompanhamento de demandas técnicas.</p>
+                </div>
+
+                <div class="card-atividade">
+                    <strong>Exclusões</strong>
+                    <p>Remoção de cadastros e acessos mediante solicitação e autorização.</p>
+                </div>
+
+                <div class="card-atividade">
+                    <strong>Esclarecimento de dúvidas</strong>
+                    <p>Atendimento e orientação aos usuários.</p>
+                </div>
+
+                <div class="card-atividade">
+                    <strong>Abertura de O.S.</strong>
+                    <p>Registro de solicitações de serviços para as equipes responsáveis.</p>
+                </div>
+
+                <div class="card-atividade">
+                    <strong>Repasse de informativos</strong>
+                    <p>Comunicação de orientações, procedimentos e informações importantes à central.</p>
+                </div>
+
+                <div class="card-atividade">
+                    <strong>Relatórios</strong>
+                    <p>Emissão e consulta de relatórios.</p>
+                </div>
+            </div>
+        </section>
+        <br><br>
+
+        <!-- 2. OBJETIVO DO SAC (Estilo Propósito) -->
+        <section class="secao-identidade">
+            <h2 class="titulo-barra-laranja">Objetivo do SAC:</h2>
+
+            <div class="card-proposito">
+        
+                <p class="texto-descricao">
+                    Garantir um atendimento eficiente, humanizado e organizado, proporcionando suporte aos clientes, agilidade na resolução das solicitações e comunicação clara entre moradores, condomínios e equipes internas.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-links">
+                <h3 class="links-rodape">Links</h3>
+                <a href="index.html">Início</a>
+                <a href="qualidade.html">Qualidade</a>
+                <a href="morador.html">Moradores</a>
+                <a href="prestador.html">Prestadores de Serviços</a>
+                <a href="entregas.html">Entregas</a>
+                <a href="visitante.html">Visitantes</a>
+                <a href="ajuda.html">Ajuda</a>
+                <a href="sac.html">SAC</a>
+            </div>
+
+            <div class="footer-contato">
+                <h3 class="contato-rodape">Contato</h3>
+                <p><span class="icone-detalhe">📞</span> Supervisão Central: (19) 98866-0994</p>
+                <p><span class="icone-detalhe">📞</span> Liderança Operação: (19) 98896-0991</p>
+                <p><span class="icone-detalhe">📍</span> Endereço: Avenida Assis Brasil, 528, Limeira, São Paulo, 13486-072</p>
+                <p><span class="icone-detalhe">✉️</span> Email: central@europortbrasil.com.br</p>
+            </div>
+        </div>
+        <div class="footer-copy">
+            <p>&copy; EuroEduca - Europort</p>
+        </div>
+    </footer>
+
+</body>
+</html>
