@@ -11,7 +11,9 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
-        /* CSS DO CARROSSEL DIRETO NO HTML PARA GARANTIR QUE CARREGUE */
+        /* =========================================
+           CARROSSEL 1: HERO (FACHADA DA EMPRESA)
+           ========================================= */
         .carrossel-container {
             position: relative !important;
             width: 100% !important;
@@ -39,6 +41,35 @@
             display: block !important;
         }
 
+        /* =========================================
+           CARROSSEL 2: AVISOS E RECADOS (INFORMATIVOS)
+           ========================================= */
+        .avisos-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .carrossel-avisos {
+            position: relative;
+            width: 100%;
+            max-width: 680px; /* Tamanho mais compacto e equilibrado */
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+            background-color: #ffffff;
+            border: 3px solid #ff5500; /* Bordinha laranja padrão Europort */
+        }
+
+        .carrossel-avisos .carrossel-slides .slide {
+            object-fit: contain !important;
+            background-color: #f8f9fa;
+        }
+
+        /* =========================================
+           BOTÕES E INDICADORES (COMPARTILHADOS)
+           ========================================= */
         .btn-carrossel {
             position: absolute;
             top: 50%;
@@ -46,15 +77,21 @@
             background-color: rgba(0, 0, 0, 0.6);
             color: white;
             border: none;
-            padding: 12px 16px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
-            font-size: 18px;
+            font-size: 16px;
             border-radius: 50%;
             z-index: 20;
+            transition: background-color 0.2s, transform 0.2s;
         }
 
         .btn-carrossel:hover {
-            background-color: rgba(0, 0, 0, 0.9);
+            background-color: #ff5500;
+            transform: translateY(-50%) scale(1.08);
         }
 
         .prev { left: 12px; }
@@ -62,25 +99,42 @@
 
         .carrossel-indicadores {
             position: absolute;
-            bottom: 12px;
+            bottom: 10px;
             width: 100%;
             text-align: center;
             z-index: 20;
+            padding: 0 12px;
         }
 
         .dot {
             display: inline-block;
-            height: 10px;
-            width: 10px;
+            height: 9px;
+            width: 9px;
             margin: 0 4px;
-            background-color: rgba(255, 255, 255, 0.5);
+            background-color: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.9);
             border-radius: 50%;
             cursor: pointer;
+            transition: all 0.2s;
         }
 
         .dot.ativo {
-            background-color: #ffffff;
-            transform: scale(1.2);
+            background-color: #ff5500;
+            transform: scale(1.25);
+        }
+
+        /* Ajuste para telas menores (celulares) */
+        @media (max-width: 768px) {
+            .carrossel-avisos {
+                border-radius: 12px;
+            }
+            .btn-carrossel {
+                width: 34px;
+                height: 34px;
+                font-size: 14px;
+            }
+            .prev { left: 8px; }
+            .next { right: 8px; }
         }
     </style>
 </head>
@@ -114,21 +168,17 @@
 
         <section class="hero">
             <div class="hero-imagem">
-                <div class="carrossel-container">
+                <div class="carrossel-container" data-autoplay="4000">
                     <div class="carrossel-slides">
                         <img src="FotoEmpresa.png" class="slide ativo" alt="Fachada frontal da Europort">
                         <img src="FotoEmpresaLateral.png" class="slide" alt="Vista lateral do prédio da Europort">
                         <img src="FotoCentral.png" class="slide" alt="Central de monitoramento Europort">
                     </div>
 
-                    <button type="button" class="btn-carrossel prev" onclick="mudarSlide(-1)">&#10094;</button>
-                    <button type="button" class="btn-carrossel next" onclick="mudarSlide(1)">&#10095;</button>
+                    <button type="button" class="btn-carrossel prev">&#10094;</button>
+                    <button type="button" class="btn-carrossel next">&#10095;</button>
 
-                    <div class="carrossel-indicadores">
-                        <span class="dot ativo" onclick="irParaSlide(0)"></span>
-                        <span class="dot" onclick="irParaSlide(1)"></span>
-                        <span class="dot" onclick="irParaSlide(2)"></span>
-                    </div>
+                    <div class="carrossel-indicadores"></div>
                 </div>
             </div>
 
@@ -171,6 +221,38 @@
             <h4>“A noção de responsabilidade nos deveres mínimos é o ponto de partida para o cumprimento das grandes obrigações.”</h4>
         </section>
 
+        <!-- SEÇÃO: AVISOS E RECADOS -->
+        <section class="secao">
+            <h2 class="titulo-secao">Avisos e Recados</h2>
+            
+            <div class="avisos-wrapper">
+                <div class="carrossel-avisos" data-autoplay="7000">
+                    <div class="carrossel-slides">
+                        <img src="AVISOS E RECADOS (1).png" class="slide ativo" alt="Avisos">
+                        <img src="AVISOS E RECADOS (3).png" class="slide" alt="Avisos">
+                        <img src="AVISOS E RECADOS (4).png" class="slide" alt="Avisos">
+                        <img src="AVISOS E RECADOS (5).png" class="slide" alt="Avisos">
+                        <img src="AVISOS E RECADOS (6).png" class="slide" alt="Avisos">
+                        <img src="AVISOS E RECADOS.png" class="slide" alt="Avisos">
+                        <img src="Gemini_Generated_Image_6i7dfn6i7dfn6i7d.jpg" class="slide" alt="Avisos">
+                        <img src="Gemini_Generated_Image_84nnoa84nnoa84nn.jpg" class="slide" alt="Avisos">
+                        <img src="Gemini_Generated_Image_c7xc84c7xc84c7xc.jpg" class="slide" alt="Avisos">
+                        <img src="Gemini_Generated_Image_ciitk4ciitk4ciit.jpg" class="slide" alt="Avisos">
+                        <img src="Gemini_Generated_Image_erlfaeerlfaeerlf.jpg" class="slide" alt="Avisos">
+                        <img src="Gemini_Generated_Image_veiq5sveiq5sveiq.jpg" class="slide" alt="Avisos">
+                        <img src="Gemini_Generated_Image_wjk5xcwjk5xcwjk5.jpg" class="slide" alt="Avisos">
+                        <img src="Gemini_Generated_Image_yzgn1kyzgn1kyzgn.jpg" class="slide" alt="Avisos">
+                    </div>
+
+                    <button type="button" class="btn-carrossel prev">&#10094;</button>
+                    <button type="button" class="btn-carrossel next">&#10095;</button>
+
+                    <!-- As bolinhas são criadas automaticamente pelo script -->
+                    <div class="carrossel-indicadores"></div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <footer>
@@ -200,39 +282,60 @@
         </div>
     </footer>
 
-    <!-- JAVASCRIPT DIRETO NO HTML -->
     <script>
-        let slideAtual = 0;
-        const slides = document.querySelectorAll('.slide');
-        const dots = document.querySelectorAll('.dot');
+        document.querySelectorAll('.carrossel-container, .carrossel-avisos').forEach(carrossel => {
+            let slideAtual = 0;
+            const slides = carrossel.querySelectorAll('.slide');
+            const indicadoresContainer = carrossel.querySelector('.carrossel-indicadores');
+            const btnPrev = carrossel.querySelector('.prev');
+            const btnNext = carrossel.querySelector('.next');
+            const tempoAutoplay = parseInt(carrossel.dataset.autoplay) || 5000;
+            let intervalo;
 
-        function mostrarSlide(indice) {
-            if (indice >= slides.length) {
-                slideAtual = 0;
-            } else if (indice < 0) {
-                slideAtual = slides.length - 1;
-            } else {
-                slideAtual = indice;
+            // Cria automaticamente uma bolinha para cada imagem com class="slide"
+            indicadoresContainer.innerHTML = '';
+            slides.forEach((_, idx) => {
+                const dot = document.createElement('span');
+                dot.classList.add('dot');
+                if (idx === 0) dot.classList.add('ativo');
+                dot.addEventListener('click', () => mostrarSlide(idx));
+                indicadoresContainer.appendChild(dot);
+            });
+
+            const dots = indicadoresContainer.querySelectorAll('.dot');
+
+            function mostrarSlide(indice) {
+                if (indice >= slides.length) {
+                    slideAtual = 0;
+                } else if (indice < 0) {
+                    slideAtual = slides.length - 1;
+                } else {
+                    slideAtual = indice;
+                }
+
+                slides.forEach(slide => slide.classList.remove('ativo'));
+                dots.forEach(dot => dot.classList.remove('ativo'));
+
+                slides[slideAtual].classList.add('ativo');
+                if (dots[slideAtual]) {
+                    dots[slideAtual].classList.add('ativo');
+                }
             }
 
-            slides.forEach(slide => slide.classList.remove('ativo'));
-            dots.forEach(dot => dot.classList.remove('ativo'));
+            btnPrev.addEventListener('click', () => mostrarSlide(slideAtual - 1));
+            btnNext.addEventListener('click', () => mostrarSlide(slideAtual + 1));
 
-            slides[slideAtual].classList.add('ativo');
-            dots[slideAtual].classList.add('ativo');
-        }
+            function iniciarAutoplay() {
+                intervalo = setInterval(() => {
+                    mostrarSlide(slideAtual + 1);
+                }, tempoAutoplay);
+            }
 
-        function mudarSlide(direcao) {
-            mostrarSlide(slideAtual + direcao);
-        }
+            carrossel.addEventListener('mouseenter', () => clearInterval(intervalo));
+            carrossel.addEventListener('mouseleave', iniciarAutoplay);
 
-        function irParaSlide(indice) {
-            mostrarSlide(indice);
-        }
-
-        setInterval(() => {
-            mudarSlide(1);
-        }, 4000);
+            iniciarAutoplay();
+        });
     </script>
 </body>
 </html>
