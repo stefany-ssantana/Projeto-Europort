@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EuroEduca - Guia do Operador</title>
+    <link href="favicon.png" rel="icon" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,700;0,800;1,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+     <link rel="icon" type="image/png" href="icone.png">
+
+    <!-- Para celulares e dispositivos Apple (opcional, mas recomendado): -->
+    <link rel="apple-touch-icon" href="icone.png">
+
+
+    <style>
+        /* =========================================
+           ESTILOS DA PÁGINA: GUIA DO OPERADOR
+           ========================================= */
+        .guia-secao {
+            max-width: 850px;
+            margin: 55px auto 90px auto;
+            padding: 0 20px;
+        }
+
+        .guia-cabecalho {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .guia-cabecalho h1 {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #111827;
+            margin-bottom: 10px;
+        }
+
+        .guia-cabecalho p {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #ff5500;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            display: inline-block;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #ff5500;
+        }
+
+        .faq-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .faq-item {
+            background-color: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            border-left: 5px solid #ff5500;
+            border-radius: 8px;
+            transition: all 0.25s ease;
+            overflow: hidden;
+        }
+
+        .faq-item:hover {
+            border-color: #ff5500;
+            background-color: #fffaf7;
+            transform: translateY(-1px);
+        }
+
+        /* Estilo quando a pergunta está aberta */
+        .faq-item[open] {
+            background-color: #ffffff;
+            border-color: #ff5500;
+            border-left: 5px solid #ff5500;
+            box-shadow: 0 6px 18px rgba(255, 85, 0, 0.12);
+        }
+
+        .faq-item summary {
+            list-style: none;
+            padding: 22px 24px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: #111827;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            line-height: 1.55;
+            user-select: none;
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        /* Triângulo indicador */
+        .faq-item summary::before {
+            content: "▶";
+            font-size: 0.8rem;
+            color: #111827;
+            margin-top: 5px;
+            transition: transform 0.2s ease, color 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .faq-item:hover summary::before {
+            color: #ff5500;
+        }
+
+        .faq-item[open] summary::before {
+            transform: rotate(90deg);
+            color: #ff5500;
+        }
+
+        /* Badge (etiqueta) laranja para "Questão X" */
+        .questao-badge {
+            display: inline-block;
+            background-color: #ff5500;
+            color: #ffffff;
+            font-size: 0.82rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            padding: 3px 10px;
+            border-radius: 5px;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        .faq-resposta {
+            padding: 8px 26px 26px 46px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.98rem;
+            line-height: 1.75;
+            color: #374151;
+            border-top: 1px solid #f3f4f6;
+        }
+
+        .faq-resposta p {
+            margin-bottom: 14px;
+        }
+
+        .faq-resposta p:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-resposta strong {
+            color: #111827;
+        }
+
+        .faq-resposta ul {
+            margin: 12px 0 16px 22px;
+            padding: 0;
+            list-style-type: disc;
+        }
+
+        .faq-resposta ul li {
+            margin-bottom: 10px;
+            color: #374151;
+        }
+
+        .faq-resposta ul li::marker {
+            color: #ff5500;
+            font-size: 1.1em;
+        }
+
+        @media (max-width: 768px) {
+            .guia-secao {
+                margin: 35px auto 60px auto;
+            }
+
+            .guia-cabecalho h1 {
+                font-size: 1.75rem;
+            }
+
+            .faq-item summary {
+                padding: 18px 18px;
+                font-size: 0.96rem;
+            }
+
+            .faq-resposta {
+                padding: 6px 18px 20px 36px;
+                font-size: 0.94rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <span class="logo-icone">
+                    <span class="barra-preta"></span>
+                    <span class="barra-laranja"></span>
+                    <span class="barra-vermelha"></span>
+                </span>
+                <span class="logo-texto"><strong>Euro</strong>Educa</span>
+            </a>
+
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="qualidade.html">Qualidade</a></li>
+                <li><a href="morador.html">Moradores</a></li>
+                <li><a href="prestador.html">Prestadores de Serviços</a></li>
+                <li><a href="entregas.html">Entregas</a></li>
+                <li><a href="visitante.html">Visitantes</a></li>
+                <li><a href="ajuda.html">Ajuda</a></li>
+                <li><a href="sac.html">SAC</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="guia-secao">
+            <div class="guia-cabecalho">
+                <h1>Guia do Operador</h1>
+                <p>Procedimentos e Orientações – Portaria Remota</p>
+            </div>
+
+            <br>
+
+            <div class="faq-lista">
+
+                <details class="faq-item">
+                    <summary><span><span class="questao-badge">Questão 1</span> A central de atendimento pode fornecer informações ou orientações a crianças e adolescentes durante os atendimentos?</span></summary>
+                    <div class="faq-resposta">
+                        <br>
+                        <p><strong>Não.</strong> Não devem ser fornecidas informações ou orientações a crianças, pois elas podem não possuir o entendimento necessário para solucionar as demandas e não são responsáveis pela unidade.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary><span><span class="questao-badge">Questão 2</span> Quais tipos de serviços podem ser realizados no condomínio fora do horário comercial?</span></summary>
+                    <div class="faq-resposta">
+                        <br>
+                        <p>Somente serviços que caracterizem <strong>situações de emergência</strong>, como:</p>
+                        <br>
+                        <ul>
+                            <li>Serviços de encanador (vazamentos e problemas hidráulicos urgentes);</li>
+                            <li>Manutenção de chuveiros, especialmente durante o inverno;</li>
+                            <li>Serviços de eletricista (curtos-circuitos e falta de energia por problemas internos);</li>
+                            <li>Manutenção de internet, quando houver necessidade de atendimento emergencial;</li>
+                            <li>Atendimento médico de urgência (ambulância);</li>
+                            <li>Atendimento do Corpo de Bombeiros;</li>
+                            <li>Atendimento policial em situações de emergência.</li>
+                        </ul>
+                        <br>
+                        <p>Em caso de dúvidas, o <strong>síndico</strong> deverá ser consultado, pois é o responsável por autorizar possíveis exceções e determinar quais serviços podem ser realizados fora do horário comercial.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary><span><span class="questao-badge">Questão 3</span> A central pode fornecer informações pessoais de moradores ou funcionários a oficiais de justiça ou terceiros?</span></summary>
+                    <div class="faq-resposta">
+                        <br>
+                        <p><strong>Não.</strong> Não fornecemos informações pessoais de moradores ou funcionários a terceiros, em conformidade com a <strong>Lei Geral de Proteção de Dados (LGPD)</strong>, que também se aplica aos condôminos e funcionários do condomínio.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary><span><span class="questao-badge">Questão 4</span> Qual é o procedimento para realizar o cadastro facial de menores de idade?</span></summary>
+                    <div class="faq-resposta">
+                        <br>
+                        <p>O procedimento recomendado é que o cadastro seja realizado mediante <strong>autorização dos pais ou responsáveis</strong>, por meio do SAC.</p>
+                        <br>
+                        <p>No entanto, podem existir exceções, desde que solicitadas pelo síndico ou zelador.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary><span><span class="questao-badge">Questão 5</span> Como proceder quando um menor de idade precisa sair do condomínio sem possuir cadastro facial?</span></summary>
+                    <div class="faq-resposta">
+                        <br>
+                        <p>É necessário <strong>entrar em contato com os pais ou responsáveis</strong> para confirmar se autorizam o acionamento do portão de saída do condomínio para a criança.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary><span><span class="questao-badge">Questão 6</span> Como devemos proceder quando recebemos solicitações de informações sobre apartamentos disponíveis para locação?</span></summary>
+                    <div class="faq-resposta">
+                        <br>
+                        <p>Não devemos simplesmente informar que não temos conhecimento sobre a disponibilidade da unidade, alegando que somos uma portaria remota. Também não devemos consultar ou informar se há moradores na unidade.</p>
+                        <br>
+                        <p>O correto é <strong>orientar o interessado a buscar informações diretamente com a imobiliária e/ou com o zelador</strong>.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary><span><span class="questao-badge">Questão 7</span> A central pode deixar entregas, caixas e encomendas na clausura ou em outros locais do condomínio?</span></summary>
+                    <div class="faq-resposta">
+                        <br>
+                        <p><strong>Não.</strong> As entregas não devem ser deixadas em locais que não estejam previamente autorizados nas instruções do condomínio.</p>
+                        <br>
+                        <p>Essa prática pode ocasionar o extravio, a retirada por terceiros ou danos às encomendas devido ao armazenamento inadequado. Portanto, é fundamental seguir as orientações específicas de cada condomínio.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary><span><span class="questao-badge">Questão 8</span> Por que os moradores não podem autorizar exceções aos procedimentos e às instruções estabelecidas pelo condomínio?</span></summary>
+                    <div class="faq-resposta">
+                        <br>
+                        <p>Porque o <strong>síndico</strong> é o responsável administrativo e legal pelo condomínio, cabendo a ele determinar quais procedimentos podem ou não ser realizados.</p>
+                        <br>
+                        <p>Nossa equipe é contratada para cumprir e seguir as instruções estabelecidas por ele. Portanto, qualquer solicitação de exceção às orientações deve ser tratada diretamente com o síndico.</p>
+                    </div>
+                </details>
+
+            </div>
+            
+            <br><br>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-links">
+                <h3 class="links-rodape">Links</h3>
+                <a href="index.html">Início</a>
+                <a href="qualidade.html">Qualidade</a>
+                <a href="morador.html">Moradores</a>
+                <a href="prestador.html">Prestadores de Serviços</a>
+                <a href="entregas.html">Entregas</a>
+                <a href="visitante.html">Visitantes</a>
+                <a href="ajuda.html">Ajuda</a>  
+                <a href="sac.html">SAC</a>
+            </div>
+
+            <div class="footer-contato">
+                <h3 class="contato-rodape">Contato</h3>
+                <p><span class="icone-detalhe">📞</span> Supervisão Central: (19) 98866-0994</p>
+                <p><span class="icone-detalhe">📞</span> Liderança Operação: (19) 98896-0991</p>
+                <p><span class="icone-detalhe">📍</span> Endereço: Avenida Assis Brasil, 528, Limeira, São Paulo, 13486-072</p>
+                <p><span class="icone-detalhe">✉️</span> Email: central@europortbrasil.com.br</p>
+            </div>
+        </div>
+        <div class="footer-copy">
+            <p>&copy; EuroEduca - Europort</p>
+        </div>
+    </footer>
+
+    <script>
+        // Fecha automaticamente as outras perguntas ao abrir uma nova
+        const perguntas = document.querySelectorAll('.faq-item');
+
+        perguntas.forEach((pergunta) => {
+            pergunta.addEventListener('toggle', () => {
+                if (pergunta.open) {
+                    perguntas.forEach((outra) => {
+                        if (outra !== pergunta && outra.open) {
+                            outra.removeAttribute('open');
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
